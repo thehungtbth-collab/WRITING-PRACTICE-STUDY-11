@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Standalone — Writing Task (auto-save)</title>
+<style>
+  :root{--accent1:#06b6d4;--accent2:#7c3aed;--flash1: rgba(124,58,237,0.9);--flash2: rgba(6,182,212,0.9)}
+  body{font-family:Inter,Segoe UI,Roboto,Arial;background:#041226;color:#eaf6fb;padding:18px}
+  .wrap{max-width:900px;margin:0 auto}
+  .top{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .qbtn{background:linear-gradient(90deg,var(--accent1),var(--accent2));border:0;padding:10px 12px;border-radius:10px;color:#021022;font-weight:700;cursor:pointer}
+  .card{background:rgba(255,255,255,0.02);padding:14px;border-radius:12px;border:3px solid rgba(124,58,237,0.25);animation: previewFlash 2.2s infinite}
+  .viet{background:rgba(124,58,237,0.06);padding:12px;border-radius:8px;margin-bottom:10px}
+  .vocab{background:rgba(255,255,255,0.02);padding:10px;border-radius:8px;margin-bottom:10px}
+  textarea{width:100%;min-height:180px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#eaf6fb;font-size:15px}
+  .controls{display:flex;gap:8px;align-items:center;margin-top:10px}
+  .counter{font-weight:700;color:#bcd7e3}
+  #allBox{margin-top:12px;padding:10px;border:1px dashed rgba(255,255,255,0.2);border-radius:10px}
+  @keyframes previewFlash{0%{box-shadow:0 0 0 0 rgba(124,58,237,0.06);border-color:var(--flash1)}50%{box-shadow:0 0 30px 8px rgba(6,182,212,0.06);border-color:var(--flash2)}100%{box-shadow:0 0 0 0 rgba(124,58,237,0.00);border-color:var(--flash1)}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Directors of large organizations earn much higher salaries than ordinary employees do. Some people believe it is necessary, but others think that it is unfair. <br>
+<i><strong>Discuss both these views and give your own opinions.</strong></i>
+</h1>
+    <div class="top"><button class="qbtn" data-idx="0">Câu 1</button>
+<button class="qbtn" data-idx="1">Câu 2</button>
+<button class="qbtn" data-idx="2">Câu 3</button>
+<button class="qbtn" data-idx="3">Câu 4</button>
+<button class="qbtn" data-idx="4">Câu 5</button>
+<button class="qbtn" data-idx="5">Câu 6</button>
+<button class="qbtn" data-idx="6">Câu 7</button>
+<button class="qbtn" data-idx="7">Câu 8</button>
+<button class="qbtn" data-idx="8">Câu 9</button>
+<button class="qbtn" data-idx="9">Câu 10</button>
+<button class="qbtn" data-idx="10">Câu 11</button>
+<button class="qbtn" data-idx="11">Câu 12</button>
+<button class="qbtn" data-idx="12">Câu 13</button>
+<button class="qbtn" data-idx="13">Câu 14</button>
+<button class="qbtn" data-idx="14">Câu 15</button>
+<button class="qbtn" data-idx="15">Câu 16</button></div>
+    <div class="card">
+      <div class="viet"><strong>📌 Dịch tiếng Việt</strong><div id="vietText"></div></div>
+      <div class="vocab"><strong>📚 Từ in đậm</strong><div id="vocabText"></div></div>
+      <div><strong>📝 Điền đáp án</strong></div>
+      <textarea id="resp" placeholder="Viết đáp án ở đây..."></textarea>
+      <div class="controls">Số chữ: <span class="counter" id="wc">0</span></div>
+    </div>
+    <div id="allBox"><strong>Tất cả bài làm:</strong><div id="allResponses"></div></div>
+  </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const qs = [{"id":"mj9eeymbpfyxv","viet":"Một số người cho rằng các nhà quản lý của các tập đoàn lớn xứng đáng nhận được gói lương thưởng ưu đãi hơn nhiều so với cấp dưới của họ, trong khi những người khác cho rằng điều này là không thể chấp nhận được.","vocab":"•\tdeserve – xứng đáng (be worthy of) ; •\tfavorable compensation packages – gói lương thưởng ưu đãi (beneficial salary schemes) ; •\tsubordinates – cấp dưới (junior staff) ; •\tunjustifiable – không thể chấp nhận được (unreasonable)"},{"id":"mj9eeymb2otow","viet":"Bài viết này sẽ thảo luận cả hai quan điểm và lý do tại sao tôi ủng hộ quan điểm thứ hai.","vocab":"•\tdiscuss both perspectives – thảo luận cả hai quan điểm (explore both sides) ; •\tin favour of the latter – ủng hộ quan điểm sau (support the second view)"},{"id":"mj9eeymbgl4j7","viet":"Một mặt, có những người ủng hộ việc trả lương cao hơn cho các giám đốc.","vocab":"•\tproponents – người ủng hộ (supporters) ; •\thigher compensation – mức lương thưởng cao hơn (greater pay)"},{"id":"mj9eeymbco7yi","viet":"Lý do chính của họ là những người ở vị trí quản lý phải gánh vác trách nhiệm lớn hơn, từ việc xử lý các mối quan hệ phức tạp với các bên liên quan đến việc tạo ra môi trường kích thích đổi mới và phát triển.","vocab":"•\tmain rationale – lý do chính (core argument) ; •\tbear greater responsibilities – gánh vác trách nhiệm lớn hơn (carry heavier duties) ; •\tstakeholders – các bên liên quan (interested parties) ; •\tstimulating environment – môi trường kích thích (motivating atmosphere) ; •\tinnovation and growth – đổi mới và phát triển (progress and creativity)"},{"id":"mj9eeymba9gab","viet":"Gánh nặng của những nhiệm vụ này có thể gây ra áp lực lớn, dẫn đến mức độ căng thẳng cao trong công việc.","vocab":"•\timmense pressure – áp lực lớn (intense stress) ; •\theightened levels of stress – mức độ căng thẳng cao (increased anxiety)"},{"id":"mj9eeymb13wb4","viet":"Ngoài ra, các nhà lãnh đạo hiệu quả thường là những người có tầm nhìn xa, có khả năng dự đoán và chuẩn bị cho các xu hướng trong tương lai.","vocab":"•\teffective leaders – nhà lãnh đạo hiệu quả (successful managers) ; •\tvisionaries – người có tầm nhìn xa (forward-thinkers) ; •\tanticipate – dự đoán (foresee) ; •\tfuture trends – xu hướng tương lai (upcoming developments)"},{"id":"mj9eeymbz18pj","viet":"Ví dụ, CEO của Vision Fund – Masayoshi Son – đã dự đoán chính xác sự bùng nổ của mua sắm trực tuyến và đầu tư sớm vào Alibaba, hiện là nền tảng thương mại điện tử lớn nhất Trung Quốc, giúp quỹ tăng giá trị gấp mười lần.","vocab":"•\tpredicted the boom – dự đoán sự bùng nổ (forecasted the rise) ; •\tearly investments – đầu tư sớm (initial funding) ; •\tten-fold increase – tăng gấp mười lần (10x growth) ; •\tfund's evaluation – giá trị quỹ (financial worth)"},{"id":"mj9eeymbio75v","viet":"Đây là minh chứng cho lý do tại sao các nhà lãnh đạo xứng đáng nhận được phần thưởng tài chính lớn hơn nhiều.","vocab":"•\ttestament – minh chứng (proof) ; •\tfinancial rewards – phần thưởng tài chính (monetary benefits)"},{"id":"mj9eeymbubvlk","viet":"Mặt khác, những lập luận nêu trên có thể bị bác bỏ vì hai lý do.","vocab":"•\tdebunked – bị bác bỏ (disproved) ; •\targuments – lập luận (claims)"},{"id":"mj9eeymba441n","viet":"Lý do chính là làm việc ở bất kỳ vị trí nào cũng có thể căng thẳng như nhau.","vocab":"•\tequally stressful – căng thẳng như nhau (just as demanding)"},{"id":"mj9eeymbt33m9","viet":"Nhân viên trong các tổ chức lớn thường làm việc dưới sự giám sát chặt chẽ của cấp trên, những người liên tục yêu cầu tăng năng suất, nhưng họ lại có nguy cơ bị sa thải nếu công ty gặp khó khăn tài chính.","vocab":"•\tclose supervision – giám sát chặt chẽ (strict monitoring) ; •\tincrease in productivity – tăng năng suất (boost output) ; •\tresigned to being made redundant – chấp nhận nguy cơ bị sa thải (facing layoffs) ; •\tstruggles financially – gặp khó khăn tài chính (has money problems)"},{"id":"mj9eeymbse2rn","viet":"Thứ hai, chính những người lao động bình thường là người biến tầm nhìn của lãnh đạo thành hiện thực.","vocab":"•\tordinary workers – người lao động bình thường (regular employees) ; •\tbring a leader's vision into reality – biến tầm nhìn thành hiện thực (make ideas happen)"},{"id":"mj9eeymb4vqei","viet":"Ví dụ, giấc mơ của Steve Jobs về một máy nghe nhạc mang tính cách mạng sẽ không bao giờ thành hiện thực nếu không có sự làm việc không mệt mỏi của các kỹ sư tại Apple, những người đã nghiên cứu và thiết kế iPod cho đến khi nó khả thi về mặt kỹ thuật và thương mại.","vocab":"•\trevolutionary music player – máy nghe nhạc mang tính cách mạng (innovative audio device) ; •\ttireless work – làm việc không mệt mỏi (persistent effort) ; •\ttechnically feasible – khả thi về mặt kỹ thuật (functionally possible) ; •\tcommercially viable – khả thi về mặt thương mại (marketable)"},{"id":"mj9eeymb23ngd","viet":"Do đó, việc giảm khoảng cách lương giữa lãnh đạo và cấp dưới là hợp lý.","vocab":"•\tpay disparity – khoảng cách lương (income gap) ; •\texecutives – lãnh đạo (senior managers)"},{"id":"mj9eeymbvb71u","viet":"Kết luận, cả hai quan điểm đều có lý lẽ riêng. Tuy nhiên, tôi tin rằng người lao động bình thường xứng đáng được trả lương công bằng như các giám đốc, vì những thách thức và áp lực trong công việc cũng như việc họ trực tiếp tạo ra sản phẩm thúc đẩy sự thành công của tổ chức.","vocab":"•\tdeserve fairer pay – xứng đáng được trả lương công bằng hơn (should earn more equally) ; •\tchallenges and stresses – thách thức và áp lực (difficulties and tension) ; •\tdrive the success – thúc đẩy sự thành công (fuel achievement)"},{"id":"mj9eeymb4m2zy","viet":"Tôi cũng tin rằng tiền lương nên dựa trên thâm niên làm việc vì điều đó khuyến khích giữ chân nhân tài và thưởng cho những người trung thành, đã chứng minh giá trị của mình đối với doanh nghiệp.","vocab":"•\tcompensation – tiền lương, đãi ngộ (pay, remuneration) ; •\tlength of service – thâm niên làm việc (years of employment) ; •\ttalent retention – giữ chân nhân tài (employee retention) ; •\tproven their worth – chứng minh giá trị (demonstrated value)"}];
+  const vietText = document.getElementById('vietText');
+  const vocabText = document.getElementById('vocabText');
+  const resp = document.getElementById('resp');
+  const wc = document.getElementById('wc');
+  const allResponses = document.getElementById('allResponses');
+
+  // xác định id cho trang: dùng pathname hoặc meta tag nếu bạn muốn tự đặt
+const pageId = (document.querySelector('meta[name="page-12"]')?.content) || location.pathname;
+
+// khi đọc/ghi, dùng key có tiền tố pageId
+function showQuestion(idx){
+  const q = qs[idx];
+  vietText.textContent = q.viet;
+  vocabText.textContent = q.vocab;
+
+  resp.dataset.idx = String(idx);
+
+  const key = pageId + '_resp_' + idx;
+  const saved = localStorage.getItem(key) || '';
+  resp.value = saved;
+  wc.textContent = countWords(saved);
+
+  updateAll();
+}
+
+  function countWords(t){
+    if(!t) return 0;
+    const c = t.trim().replace(/\s+/g,' ');
+    return c? c.split(' ').length:0;
+  }
+
+resp.addEventListener('input', () => {
+  const idx = resp.dataset.idx;
+  if (typeof idx !== 'undefined' && idx !== null) {
+    const key = pageId + '_resp_' + idx;
+    const val = resp.value;
+    localStorage.setItem(key, val);
+    wc.textContent = countWords(val);
+    updateAll();
+  }
+});
+
+  function updateAll(){
+  allResponses.innerHTML = '';
+  qs.forEach((q,i)=>{
+    // key theo page-id
+    const key = pageId + '_resp_' + idx;
+    const val = localStorage.getItem(key) || '';
+    if(val){
+      const div = document.createElement('div');
+      div.style.marginBottom='10px';
+      div.innerHTML =
+        '<div><strong>Câu '+(i+1)+'</strong></div>'
+        +'<div>📌 '+q.viet+'</div>'
+        +'<div>📚 '+q.vocab+'</div>'
+        +'<div>📝 '+val+'</div>';
+      allResponses.appendChild(div);
+    }
+  });
+}
+
+  document.querySelectorAll('.qbtn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      showQuestion(parseInt(btn.dataset.idx));
+    });
+  });
+
+  if(qs.length>0) showQuestion(0);
+});
+</script>
+</body>
+</html>
